@@ -9,7 +9,7 @@ The prices come from the UK Government Fuel Finder feed (The Motor Fuel Price (O
 ## Latest prices
 
 <!-- PRICES:START -->
-_Last checked: 2026-11-28. 30 stations._
+_Last checked: 2026-11-29. 30 stations._
 
 | Station | Postcode | Diesel (p/litre) | Brand | Address | Price reported |
 |---|---|---|---|---|---|
@@ -24,12 +24,12 @@ _Last checked: 2026-11-28. 30 stations._
 | MFG Bramhall | SK7 2BE | 187.9p | Shell | Ack Lane, Bramhall, Stockport | 2026-11-25 |
 | MFG Civic Centre | M22 5RG | 187.9p | BP | Rowlands Way, Manchester | 2026-11-27 |
 | MFG Red Lion | SK8 2AJ | 187.9p | Esso | 83A Stockport Road, Cheadle | 2026-11-27 |
+| Tgc - Styal Road | M22 5WX | 187.9p | Shell | Styal Road, Manchester | 2026-11-28 |
 | The Tower Garage Ltd | SK9 7QB | 187.9p | The Tower Garage Ltd | Highams, Tower Buildings, Wilmslow Road, Alderley Edge, Sk9 7Qb, Alderley Edge | 2026-11-25 |
 | Asda Royle Green Express Petrol | M22 4SY | 188.9p | BP | Longley Lane, Manchester | 2026-11-27 |
 | BP Offerton green service station | SK2 5AU | 188.9p | BP | Offerton green service station, Marple road, Stockport | 2026-11-27 |
 | Rontec St Hildas | M22 4FW | 188.9p | Esso | Palatine Road, Manchester | 2026-11-26 |
 | Sainsburys Cheadle | SK8 3BB | 188.9p | Sainsburys | Wilmslow Road, Cheadle | 2026-11-27 |
-| Tgc - Styal Road | M22 5WX | 188.9p | Shell | Styal Road, Manchester | 2026-11-27 |
 | Airport City SF Connect | WA15 0AF | 189.9p | BP | 2B Sunbank Lane, Manchester | 2026-11-26 |
 | Asda Altrincham Road Express Petrol | SK9 5NN | 189.9p | Texaco | Altrincham Road, Wilmslow | 2026-11-26 |
 | Asda Wilmslow Express Petrol | SK9 5EH | 189.9p | Asda | Hawthorne Street, Wilmslow | 2026-11-26 |
