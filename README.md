@@ -9,20 +9,20 @@ The prices come from the UK Government Fuel Finder feed (The Motor Fuel Price (O
 ## Latest prices
 
 <!-- PRICES:START -->
-_Last checked: 2026-12-12. 30 stations._
+_Last checked: 2026-12-13. 30 stations._
 
 | Station | Postcode | Diesel (p/litre) | Brand | Address | Price reported |
 |---|---|---|---|---|---|
+| MFG Morrisons Cheadle Heath | SK3 0RL | 179.9p | Morrisons | Edgeley Road, Edgeley | 2026-12-12 |
 | Hazel Grove Esso Express | SK7 6DT | 180.9p | Esso | 99 Macclesfield Road, Stockport | 2026-12-11 |
 | Asda Stockport Express Petrol | SK2 7NR | 181.9p | Asda | 297-309 Buxton Road, Stockport | 2026-12-11 |
-| MFG Morrisons Cheadle Heath | SK3 0RL | 181.9p | Morrisons | Edgeley Road, Edgeley | 2026-12-09 |
+| Sainsburys Hazel Grove | SK7 4AW | 181.9p | Sainsburys | London Road, Hazel Grove, Stockport | 2026-12-13 |
 | Asda Great Moor Express Petrol | SK2 6HA | 182.9p | Esso | 172-6 Buxton Road, Stockport | 2026-12-11 |
 | Asda Grosvenor Express Petrol | SK1 3UA | 182.9p | Esso | Wellington New Road, Stockport | 2026-12-09 |
 | Asda Hazel Grove Express Petrol | SK7 6AF | 182.9p | BP | Buxton Road, Stockport | 2026-12-09 |
 | MFG Civic Centre | M22 5RG | 182.9p | BP | Rowlands Way, Manchester | 2026-12-11 |
 | MFG Hall Street | SK1 4DA | 182.9p | Shell | Hall Street, Offerton, Stockport | 2026-12-10 |
 | MFG Red Lion | SK8 2AJ | 182.9p | Esso | 83A Stockport Road, Cheadle | 2026-12-10 |
-| Sainsburys Hazel Grove | SK7 4AW | 182.9p | Sainsburys | London Road, Hazel Grove, Stockport | 2026-12-11 |
 | Tgc - Styal Road | M22 5WX | 182.9p | Shell | Styal Road, Manchester | 2026-12-12 |
 | MFG Bramhall | SK7 2BE | 183.9p | Shell | Ack Lane, Bramhall, Stockport | 2026-12-11 |
 | Sainsburys Cheadle | SK8 3BB | 183.9p | Sainsburys | Wilmslow Road, Cheadle | 2026-12-11 |
@@ -38,8 +38,8 @@ _Last checked: 2026-12-12. 30 stations._
 | Asda Wilmslow Express Petrol | SK9 5EH | 186.9p | Asda | Hawthorne Street, Wilmslow | 2026-12-01 |
 | Wilmslow SF Connect | SK9 1HT | 186.9p | BP | Alderley Road, Wilmslow | 2026-12-01 |
 | Shell Dean Row | SK9 2LN | 187.9p | Shell | Adlington Road, Wilmslow | 2026-12-04 |
+| Shell Little Waitrose Tytherington | SK10 2JJ | 187.9p | Shell | Manchester Road, Macclesfield | 2026-12-12 |
 | Macclesfield Hibel Rd Superstore - Petrol Filling Station | SK10 2AB | 188.9p | Tesco | Hibel Rd, Macclesfield | 2026-12-10 |
-| Shell Little Waitrose Tytherington | SK10 2JJ | 189.9p | Shell | Manchester Road, Macclesfield | 2026-12-11 |
 | Shell Broken Cross | SK11 8TU | 192.9p | Shell | 147 147 Broken Cross, Macclesfield | 2026-12-11 |
 | Asda Macclesfield Express Petrol | SK11 9JR | 193.9p | Esso | Churchill Way, Macclesfield | 2026-12-09 |
 | Pexall service station Ltd | SK11 9PG | 199.9p | Gulf | Pexall Service Station, Chelford Road,  Henbury, Macclesfield | 2026-11-23 |
