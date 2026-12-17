@@ -1,9 +1,7 @@
 name: Daily diesel prices
 
 on:
-  schedule:
-    # Every day at 23:17 UTC (23:17 GMT in winter, 00:17 BST in summer)
-    - cron: "17 23 * * *"
+  # The daily schedule moved to n8n on the home server; this is the manual backup.
   workflow_dispatch:
 
 permissions:

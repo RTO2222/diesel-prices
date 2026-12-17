@@ -2,7 +2,7 @@
 
 Standard diesel (B7) prices at filling stations inside a set search area, cheapest first. Premium diesel is not included.
 
-A GitHub Action refreshes the list every night. Each day's list is kept in [`prices/history/`](prices/history/), and the latest is in [`prices/latest.csv`](prices/latest.csv).
+An n8n workflow on the home server refreshes the list every morning at 07:03 (UK time). Each day's list is kept in [`prices/history/`](prices/history/), and the latest is in [`prices/latest.csv`](prices/latest.csv).
 
 The prices come from the UK Government Fuel Finder feed (The Motor Fuel Price (Open Data) Regulations 2025), read through [fuel-finder.uk](https://www.fuel-finder.uk/). "Price reported" is when the station last sent its price. Prices change often, so check at the pump.
 
@@ -48,5 +48,6 @@ _Last checked: 2026-12-17. 30 stations._
 ## How it works
 
 - `scripts/fetch_prices.py` asks fuel-finder.uk for the stations around the search area, keeps only those inside it, and writes the CSV files and the table above.
-- `.github/workflows/weekly-prices.yml` runs it every day at 23:17 UTC and commits any changes. You can also run it by hand from the Actions tab ("Run workflow").
+- The daily update runs in n8n on the home server at 07:03 UK time: it does the same as `scripts/fetch_prices.py` and commits the CSV files and the table in one commit, skipping the commit if nothing changed. A copy of the workflow is in [`n8n/daily-diesel-prices.json`](n8n/daily-diesel-prices.json).
+- `.github/workflows/weekly-prices.yml` no longer runs on a schedule. It's kept as a backup: run it by hand from the Actions tab ("Run workflow") if n8n is down.
 - The search area is the polygon in [`area.geojson`](area.geojson). Its motorway edges were traced along the M56 and M60 by `scripts/build_area.py`, which you run from the Actions tab ("Build search area") if the corners ever change.
