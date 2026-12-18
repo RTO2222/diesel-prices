@@ -9,14 +9,15 @@ The prices come from the UK Government Fuel Finder feed (The Motor Fuel Price (O
 ## Latest prices
 
 <!-- PRICES:START -->
-_Last checked: 2026-12-17. 30 stations._
+_Last checked: 2026-12-18. 30 stations._
 
 | Station | Postcode | Diesel (p/litre) | Brand | Address | Price reported |
 |---|---|---|---|---|---|
 | MFG Morrisons Cheadle Heath | SK3 0RL | 177.7p | Morrisons | Edgeley Road, Edgeley | 2026-12-16 |
+| MFG Bramhall | SK7 2BE | 177.9p | Shell | Ack Lane, Bramhall, Stockport | 2026-12-17 |
 | Cheadle Hulme SF Connect | SK8 7JL | 179.9p | BP | Church Road, Cheadle Hulme | 2026-12-17 |
-| MFG Bramhall | SK7 2BE | 179.9p | Shell | Ack Lane, Bramhall, Stockport | 2026-12-15 |
 | MFG Civic Centre | M22 5RG | 179.9p | BP | Rowlands Way, Manchester | 2026-12-16 |
+| MFG Hall Street | SK1 4DA | 179.9p | Shell | Hall Street, Offerton, Stockport | 2026-12-18 |
 | MFG Red Lion | SK8 2AJ | 179.9p | Esso | 83A Stockport Road, Cheadle | 2026-12-16 |
 | Rontec St Hildas | M22 4FW | 179.9p | Esso | Palatine Road, Manchester | 2026-12-17 |
 | Sainsburys Cheadle | SK8 3BB | 179.9p | Sainsburys | Wilmslow Road, Cheadle | 2026-12-17 |
@@ -28,7 +29,6 @@ _Last checked: 2026-12-17. 30 stations._
 | Asda Hazel Grove Express Petrol | SK7 6AF | 181.9p | BP | Buxton Road, Stockport | 2026-12-14 |
 | Asda Stockport Express Petrol | SK2 7NR | 181.9p | Asda | 297-309 Buxton Road, Stockport | 2026-12-11 |
 | Bramhall Esso Express | SK7 1JR | 181.9p | Esso | 37-41 Woodford Rd, Stockport | 2026-12-16 |
-| MFG Hall Street | SK1 4DA | 181.9p | Shell | Hall Street, Offerton, Stockport | 2026-12-14 |
 | Asda Royle Green Express Petrol | M22 4SY | 182.9p | BP | Longley Lane, Manchester | 2026-12-16 |
 | BP Offerton green service station | SK2 5AU | 182.9p | BP | Offerton green service station, Marple road, Stockport | 2026-12-14 |
 | Wilmslow Handforth Extra - Petrol Filling Station | SK9 3PA | 182.9p | Tesco | Tesco Stores Ltd, Kiln Croft Lane, Handforth, Wilmslow | 2026-12-15 |
