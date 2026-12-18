@@ -1,78 +1,79 @@
 #!/usr/bin/env python3
 """Build m60.geojson: the area inside the M60 ring road.
 
-The ring is traced clockwise along the M60 with the public OSRM routing
-service, one junction-to-junction leg at a time, with the same clean-up as
-build_area.py. Each leg prints how much of it was on the M60, as a check.
-Run it by hand (Actions > Build search area) only if the ring needs redoing.
+Takes the M60's main carriageways from OpenStreetMap (Overpass API) and chains
+the one-way pieces of one carriageway end to end until they close into a loop.
+That loop is the boundary. Run it by hand (Actions > Build M60 area) only if
+the ring needs redoing.
 """
 
 import json
+import urllib.parse
 import urllib.request
+from collections import defaultdict
 from pathlib import Path
 
-from build_area import OSRM, one_way
-
 ROOT = Path(__file__).resolve().parent.parent
-
-# Waypoints on the M60, clockwise from Stockport (lat, lng).
-RING = [
-    ("J1 Stockport", (53.4105, -2.1612)),
-    ("J4 M56", (53.3985, -2.2284)),
-    ("J5 Northenden", (53.4135, -2.2602)),
-    ("J6 Sale", (53.4233, -2.2916)),
-    ("J7 Stretford", (53.4357, -2.3135)),
-    ("J10 Trafford Centre", (53.4690, -2.3560)),
-    ("J12 Eccles", (53.4870, -2.3690)),
-    ("J13 Worsley", (53.5030, -2.3810)),
-    ("J16 Pendlebury", (53.5240, -2.3420)),
-    ("J17 Whitefield", (53.5410, -2.2990)),
-    ("J18 Simister", (53.5480, -2.2620)),
-    ("J20 Blackley", (53.5330, -2.2000)),
-    ("J22 Hollinwood", (53.5180, -2.1490)),
-    ("J23 Ashton", (53.4870, -2.1140)),
-    ("J24 Denton", (53.4620, -2.1180)),
-    ("J25 Bredbury", (53.4229, -2.1220)),
-    ("J27 Portwood", (53.4150, -2.1440)),
-]
+OVERPASS = "https://overpass-api.de/api/interpreter"
+QUERY = """
+[out:json][timeout:120];
+way["highway"="motorway"]["ref"~"(^|;)M60($|;)"](53.35,-2.45,53.60,-2.05);
+out body;
+>;
+out skel qt;
+"""
 
 
-def leg(a, b):
-    coords = f"{a[1]},{a[0]};{b[1]},{b[0]}"
-    url = f"{OSRM}{coords}?overview=full&geometries=geojson&steps=true"
-    req = urllib.request.Request(url, headers={"User-Agent": "diesel-prices area builder"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.load(resp)
-    if data.get("code") != "Ok":
-        raise SystemExit(f"OSRM error: {data}")
-    r = data["routes"][0]
-    steps = [s for l in r["legs"] for s in l["steps"]]
-    on_m60 = sum(s["distance"] for s in steps if "M60" in (s.get("ref") or "") + (s.get("name") or ""))
-    return r["geometry"]["coordinates"], r["distance"], on_m60
+def fetch():
+    body = urllib.parse.urlencode({"data": QUERY}).encode()
+    req = urllib.request.Request(OVERPASS, data=body, headers={"User-Agent": "diesel-prices area builder"})
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        return json.load(resp)
 
 
 def main():
-    ring, total, total_m60 = [], 0.0, 0.0
-    points = RING + [RING[0]]
-    for (na, a), (nb, b) in zip(points, points[1:]):
-        coords, dist, on_m60 = leg(a, b)
-        total += dist
-        total_m60 += on_m60
-        print(f"{na} -> {nb}: {dist/1609.34:.1f} miles, {100*on_m60/max(dist,1):.0f}% on the M60")
-        ring += one_way(coords, [a, b])
+    data = fetch()
+    nodes = {e["id"]: (e["lon"], e["lat"]) for e in data["elements"] if e["type"] == "node"}
+    ways = [e for e in data["elements"] if e["type"] == "way"]
+    print(f"Overpass: {len(ways)} M60 motorway ways, {len(nodes)} nodes")
+
+    starts = defaultdict(list)
+    for w in ways:
+        starts[w["nodes"][0]].append(w)
+
+    best = []
+    for first in ways:
+        chain, used, w = [], set(), first
+        while w and w["id"] not in used:
+            used.add(w["id"])
+            chain.extend(w["nodes"] if not chain else w["nodes"][1:])
+            nxt = [c for c in starts.get(w["nodes"][-1], []) if c["id"] not in used or c["id"] == first["id"]]
+            if any(c["id"] == first["id"] for c in nxt):
+                if len(chain) > len(best):
+                    best = chain
+                break
+            w = nxt[0] if nxt else None
+    if not best:
+        raise SystemExit("Could not join the M60 pieces into a closed loop.")
+
+    ring = [list(nodes[n]) for n in best if n in nodes]
     if ring[0] != ring[-1]:
         ring.append(ring[0])
-    print(f"Whole ring: {total/1609.34:.1f} miles, {100*total_m60/max(total,1):.0f}% on the M60")
+    length = sum((((a[0] - b[0]) * 0.6 * 111.32) ** 2 + ((a[1] - b[1]) * 111.32) ** 2) ** 0.5 for a, b in zip(ring, ring[1:]))
+    print(f"Closed loop: {len(ring)} points, about {length / 1.609:.1f} miles (the M60 is about 36 miles)")
+    lngs, lats = [p[0] for p in ring], [p[1] for p in ring]
+    print(f"Extent: lat {min(lats):.4f} to {max(lats):.4f}, lng {min(lngs):.4f} to {max(lngs):.4f}")
+
     geo = {
         "type": "FeatureCollection",
         "features": [{
             "type": "Feature",
-            "properties": {"name": "Inside the M60"},
+            "properties": {"name": "Inside the M60", "source": "OpenStreetMap contributors (ODbL)"},
             "geometry": {"type": "Polygon", "coordinates": [[[round(x, 6), round(y, 6)] for x, y in ring]]},
         }],
     }
     (ROOT / "m60.geojson").write_text(json.dumps(geo), encoding="utf-8")
-    print(f"Wrote m60.geojson with {len(ring)} points")
+    print("Wrote m60.geojson")
 
 
 if __name__ == "__main__":
