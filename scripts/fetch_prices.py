@@ -99,6 +99,8 @@ def to_rows(stations: list[dict], ring, exclude=None) -> list[list]:
     for s in stations:
         if s.get("temporary_closure") or s.get("permanent_closure"):
             continue
+        if s.get("requires_membership"):  # e.g. Costco: members only
+            continue
         price = s.get("price_diesel")
         if price is None:
             continue

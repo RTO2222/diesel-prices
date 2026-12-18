@@ -52,4 +52,6 @@ _Last checked: 2026-12-18. 30 stations._
 - `scripts/fetch_prices.py` asks fuel-finder.uk for the stations around the search area, keeps only those inside it, and writes the CSV files and the table above.
 - The daily update runs in n8n on the home server at 07:03 UK time: it does the same as `scripts/fetch_prices.py` and commits the CSV files and the table in one commit, skipping the commit if nothing changed. A copy of the workflow is in [`n8n/daily-diesel-prices.json`](n8n/daily-diesel-prices.json).
 - `.github/workflows/weekly-prices.yml` no longer runs on a schedule. It's kept as a backup: run it by hand from the Actions tab ("Run workflow") if n8n is down.
+- Stations inside the M60 are searched separately and kept out of the main list. They're saved in [`prices/inside-m60.csv`](prices/inside-m60.csv), so the website can show the cheapest one in its own box. The ring is [`m60.geojson`](m60.geojson), traced from OpenStreetMap by `scripts/build_m60.py` (Actions tab: "Build M60 area").
+- Stations that need a membership (such as Costco) are left out.
 - The search area is the polygon in [`area.geojson`](area.geojson). Its motorway edges were traced along the M56 and M60 by `scripts/build_area.py`, which you run from the Actions tab ("Build search area") if the corners ever change.
