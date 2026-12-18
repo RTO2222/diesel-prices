@@ -25,8 +25,8 @@ COLUMNS = ["Station", "Postcode", "Diesel (p/litre)", "Brand", "Address", "Price
 README_COLUMNS = 6  # the README table leaves out Lat and Lng
 
 
-def load_area() -> list[list[float]]:
-    geo = json.loads((ROOT / "area.geojson").read_text(encoding="utf-8"))
+def load_area(name: str = "area.geojson") -> list[list[float]]:
+    geo = json.loads((ROOT / name).read_text(encoding="utf-8"))
     return geo["features"][0]["geometry"]["coordinates"][0]  # [lng, lat]
 
 
@@ -94,7 +94,7 @@ def tidy(text: str) -> str:
     return text.strip()
 
 
-def to_rows(stations: list[dict], ring) -> list[list]:
+def to_rows(stations: list[dict], ring, exclude=None) -> list[list]:
     rows = []
     for s in stations:
         if s.get("temporary_closure") or s.get("permanent_closure"):
@@ -105,6 +105,8 @@ def to_rows(stations: list[dict], ring) -> list[list]:
         if s.get("lat") is None or s.get("lng") is None:
             continue
         if not inside(float(s["lat"]), float(s["lng"]), ring):
+            continue
+        if exclude and inside(float(s["lat"]), float(s["lng"]), exclude):
             continue
         reported = (s.get("price_last_updated_iso") or "")[:10]
         rows.append([
@@ -129,12 +131,15 @@ def write_csv(path: Path, rows: list[list]) -> None:
         w.writerows(rows)
 
 
-def update_readme(rows: list[list], checked: str) -> None:
+def update_readme(rows: list[list], checked: str, m60_rows=None) -> None:
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
-    lines = [
-        f"_Last checked: {checked}. {len(rows)} stations._",
-        "",
+    lines = [f"_Last checked: {checked}. {len(rows)} stations._", ""]
+    if m60_rows:
+        best = m60_rows[0]
+        lines += [f"**Cheapest inside the M60:** {best[2]}p at {best[0]}, {best[1]} "
+                  "(the other stations inside the M60 aren't listed here).", ""]
+    lines += [
         "| " + " | ".join(COLUMNS[:README_COLUMNS]) + " |",
         "|" + "|".join(["---"] * README_COLUMNS) + "|",
     ]
@@ -157,15 +162,29 @@ def main() -> int:
     clat, clng, radius = search_circle(ring)
     print(f"Searching {radius:.1f} miles around the middle of the area")
     stations = fetch(clat, clng, radius)
-    rows = to_rows(stations, ring)
+    m60 = load_area("m60.geojson")
+    rows = to_rows(stations, ring, exclude=m60)
     if not rows:
         print("No stations with diesel prices returned; leaving files unchanged.", file=sys.stderr)
         return 1
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     write_csv(ROOT / "prices" / "latest.csv", rows)
     write_csv(ROOT / "prices" / "history" / f"{today}.csv", rows)
-    update_readme(rows, today)
-    print(f"Wrote {len(rows)} stations for {today}.")
+
+    # Separately: the cheapest stations inside the M60, shown in their own box.
+    m60_rows = []
+    try:
+        mlat, mlng, mradius = search_circle(m60)
+        print(f"Searching {mradius:.1f} miles around the middle of the M60")
+        m60_rows = to_rows(fetch(mlat, mlng, mradius), m60)
+    except Exception as e:  # never lose the main list because of this part
+        print(f"Inside-the-M60 search failed: {e}", file=sys.stderr)
+    if m60_rows:
+        write_csv(ROOT / "prices" / "inside-m60.csv", m60_rows)
+        write_csv(ROOT / "prices" / "history-inside-m60" / f"{today}.csv", m60_rows)
+
+    update_readme(rows, today, m60_rows)
+    print(f"Wrote {len(rows)} stations for {today}; {len(m60_rows)} inside the M60.")
     return 0
 
 
