@@ -14,7 +14,12 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OVERPASS = "https://overpass-api.de/api/interpreter"
+OVERPASS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+]
 QUERY = """
 [out:json][timeout:120];
 way["highway"="motorway"]["ref"~"(^|;)M60($|;)"](53.35,-2.45,53.60,-2.05);
@@ -26,9 +31,15 @@ out skel qt;
 
 def fetch():
     body = urllib.parse.urlencode({"data": QUERY}).encode()
-    req = urllib.request.Request(OVERPASS, data=body, headers={"User-Agent": "diesel-prices area builder"})
-    with urllib.request.urlopen(req, timeout=180) as resp:
-        return json.load(resp)
+    for url in OVERPASS:
+        try:
+            req = urllib.request.Request(url, data=body, headers={"User-Agent": "diesel-prices area builder"})
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                print(f"Using {url}")
+                return json.load(resp)
+        except Exception as e:  # try the next mirror
+            print(f"{url} failed: {e}")
+    raise SystemExit("No Overpass server could be reached.")
 
 
 def main():
