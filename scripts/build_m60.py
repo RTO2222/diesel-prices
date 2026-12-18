@@ -8,6 +8,7 @@ the ring needs redoing.
 """
 
 import json
+import math
 import urllib.parse
 import urllib.request
 from collections import defaultdict
@@ -48,26 +49,52 @@ def main():
     ways = [e for e in data["elements"] if e["type"] == "way"]
     print(f"Overpass: {len(ways)} M60 motorway ways, {len(nodes)} nodes")
 
-    starts = defaultdict(list)
+    # Join one-way pieces end to start into longer chains.
+    by_start = defaultdict(list)
     for w in ways:
-        starts[w["nodes"][0]].append(w)
-
-    best = []
-    for first in ways:
-        chain, used, w = [], set(), first
-        while w and w["id"] not in used:
-            used.add(w["id"])
-            chain.extend(w["nodes"] if not chain else w["nodes"][1:])
-            nxt = [c for c in starts.get(w["nodes"][-1], []) if c["id"] not in used or c["id"] == first["id"]]
-            if any(c["id"] == first["id"] for c in nxt):
-                if len(chain) > len(best):
-                    best = chain
+        by_start[w["nodes"][0]].append(w)
+    used, chains = set(), []
+    for w in ways:
+        if w["id"] in used:
+            continue
+        # walk back to the beginning of this run of pieces
+        first, seen = w, {w["id"]}
+        while True:
+            prev = [p for p in ways if p["nodes"][-1] == first["nodes"][0] and p["id"] not in used and p["id"] not in seen]
+            if len(prev) != 1:
                 break
-            w = nxt[0] if nxt else None
-    if not best:
-        raise SystemExit("Could not join the M60 pieces into a closed loop.")
+            first = prev[0]
+            seen.add(first["id"])
+        chain, cur = [], first
+        while cur and cur["id"] not in used:
+            used.add(cur["id"])
+            chain.extend(cur["nodes"] if not chain else cur["nodes"][1:])
+            nxt = [c for c in by_start.get(cur["nodes"][-1], []) if c["id"] not in used]
+            cur = nxt[0] if len(nxt) == 1 else None
+        chains.append([nodes[n] for n in chain if n in nodes])
 
-    ring = [list(nodes[n]) for n in best if n in nodes]
+    # Keep the pieces that run clockwise round the middle of the ring, in order.
+    allpts = list(nodes.values())
+    cx = sum(p[0] for p in allpts) / len(allpts)
+    cy = sum(p[1] for p in allpts) / len(allpts)
+    def ang(p):
+        return math.atan2(p[1] - cy, (p[0] - cx) * 0.6)
+    def turn(ch):
+        t = 0.0
+        for a, b in zip(ch, ch[1:]):
+            d = ang(b) - ang(a)
+            d = (d + math.pi) % (2 * math.pi) - math.pi
+            t += d
+        return t
+    cw = [c for c in chains if len(c) > 1 and turn(c) < 0]
+    total = sum(-turn(c) for c in cw)
+    print(f"{len(chains)} chains; {len(cw)} run clockwise, covering {math.degrees(total):.0f} degrees of the ring")
+    cw.sort(key=lambda c: -ang(c[len(c) // 2]))
+    best = [pt for c in cw for pt in c]
+    if math.degrees(total) < 330:
+        raise SystemExit("The clockwise pieces don't go most of the way round; check the data.")
+
+    ring = [list(p) for p in best]
     if ring[0] != ring[-1]:
         ring.append(ring[0])
     length = sum((((a[0] - b[0]) * 0.6 * 111.32) ** 2 + ((a[1] - b[1]) * 111.32) ** 2) ** 0.5 for a, b in zip(ring, ring[1:]))
