@@ -11,7 +11,7 @@ The prices come from the UK Government Fuel Finder feed (The Motor Fuel Price (O
 <!-- PRICES:START -->
 _Last checked: 2026-12-18. 30 stations._
 
-**Cheapest inside the M60:** 172.9p at Costco Wholesale Manchester, M41 7PP (the other stations inside the M60 aren't listed here).
+**Cheapest inside the M60:** 174.7p at Asda Trafford Park, M41 7ZA (the other stations inside the M60 aren't listed here).
 
 | Station | Postcode | Diesel (p/litre) | Brand | Address | Price reported |
 |---|---|---|---|---|---|
