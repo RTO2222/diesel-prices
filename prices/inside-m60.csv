@@ -1,23 +1,25 @@
 Station,Postcode,Diesel (p/litre),Brand,Address,Price reported,Lat,Lng
 Asda Trafford Park,M41 7ZA,174.7,Asda,"Barton Dock Road, Manchester",2026-12-13,53.46717,-2.34428
+MFG Morrisons Eccles,M30 0FH,174.9,Morrisons,"Irwell Place, Eccles",2026-12-18,53.48185,-2.33751
 Stretford Extra - Petrol Filling Station,M32 0QW,174.9,Tesco,"737 Chester Road, Stretford, Manchester",2026-12-16,53.45920,-2.29048
 MFG Morrisons Manchester Chorlton Cum Hardy,M21 0SD,175.7,Morrisons,"418A Wilbraham Road, Chorlton-Cum-Hardy",2026-12-16,53.44272,-2.27184
 Eccles Esso Express,M30 0WD,175.9,Esso,"Liverpool Rd, Manchester",2026-12-18,53.48079,-2.35878
-MFG Morrisons Eccles,M30 0FH,175.9,Morrisons,"Irwell Place, Eccles",2026-12-15,53.48185,-2.33751
+Sainsburys Salford,M5 4QU,175.9,Sainsburys,"100 Regent Road, Salford",2026-12-20,53.47687,-2.26498
 Asda Eastlands Supercentre,M11 4BD,176.7,Asda,"Asda Sportcity, Ashton New Road, Manchester",2026-12-18,53.48402,-2.19512
 Asda Hulme Superstore,M15 5AS,176.7,Asda,"100 Princess Road, Manchester",2026-12-15,53.46317,-2.24710
 MFG Morrisons Manchester Openshaw,M11 1DA,176.7,Morrisons,"Lime Square, 1 Ashton Old Road, Openshaw",2026-12-16,53.47274,-2.16708
 Droylsden Superstore - Petrol Filling Station,M43 6TQ,176.9,Tesco,"Manchester Rd, Droylsden, Manchester",2026-12-16,53.48074,-2.14833
-Sainsburys Salford,M5 4QU,176.9,Sainsburys,"100 Regent Road, Salford",2026-12-17,53.47687,-2.26498
+MFG Morrisons Swinton,M27 4BT,176.9,Morrisons,"Swinton Hall Road, Swinton",2026-12-18,53.51314,-2.33555
 Salford Extra - Petrol Filling Station,M6 5JG,176.9,Tesco,"Pendleton Way, Salford",2026-12-16,53.48979,-2.29033
 Tgc - Openshaw,M11 1GR,176.9,Essar,"1555-1571 Ashton Old Road, Openshaw, Manchester",2026-12-17,53.47277,-2.15104
 Ardwick Green Esso Express,M13 9XF,177.9,Esso,"Ardwick Green South, Manchester",2026-12-18,53.47037,-2.22381
 Cheetham Service Station,M8 8GJ,177.9,Gulf,"Cheetham Service Station, Waterloo Road, Manchester, M8 8Gj, Manchester",2026-12-18,53.49546,-2.24966
 Chorlton Esso Express,M21 9PT,177.9,Esso,"84 Manchester Rd, Manchester",2026-12-18,53.44562,-2.27761
 MFG Ardwick,M12 6JZ,177.9,Esso,"Chancellor Lane, Ardwick / Manchester",2026-12-17,53.47380,-2.21630
+MFG Chorlton,M21 8ER,177.9,Shell,"Barlow Moor Road, Chorlton-Cum-Hardy",2026-12-18,53.43518,-2.27350
 MFG Morrisons Manchester Failsworth,M35 0AN,177.9,Morrisons,"Oldham Road, Failsworth",2026-12-16,53.50957,-2.16124
 MFG Morrisons Oldham,OL9 7LD,177.9,Morrisons,"Hollinwood Avenue, Chadderton",2026-12-17,53.52155,-2.15282
-MFG Morrisons Swinton,M27 4BT,177.9,Morrisons,"Swinton Hall Road, Swinton",2026-12-14,53.51314,-2.33555
+MFG New Wolfe,M32 8NB,177.9,Esso,"Chester Road, Manchester",2026-12-19,53.44400,-2.30897
 MFG Prestwich,M25 3AJ,177.9,BP,"Bury New Road, Prestwich",2026-12-18,53.53782,-2.28884
 MFG Princess,M14 7FS,177.9,BP,"Princess Parade, Fallowfield",2026-12-17,53.44200,-2.24404
 MFG Weaste,M5 5BJ,177.9,Esso,"526/528 Eccles New Road, Salford",2026-12-17,53.48380,-2.31767
@@ -28,8 +30,7 @@ Asda Reddish Superstore,SK4 1TN,178.7,Asda,"Manchester Road, Stockport",2026-12-
 Blackley Manchester Superstore - Petrol Filling Station,M9 6HP,178.9,Tesco,"Victoria Ave E, Blackley, Manchester",2026-12-16,53.53241,-2.20732
 Chorley Road Service Station,M27 4AF,178.9,Texaco,"Select & Save, Texaco Service Station,  Chorley Road,  Swinton, Manchester",2026-12-18,53.50887,-2.33327
 Failsworth Extra - Petrol Filling Station,M35 0EJ,178.9,Tesco,"Ashton Road, Failsworth, Manchester",2026-12-16,53.50845,-2.15865
-MFG Chorlton,M21 8ER,178.9,Shell,"Barlow Moor Road, Chorlton-Cum-Hardy",2026-12-16,53.43518,-2.27350
-MFG New Wolfe,M32 8NB,178.9,Esso,"Chester Road, Manchester",2026-12-16,53.44400,-2.30897
+MFG Newton Heath,M40 3AR,178.9,Texaco,"St Marys Road, Newton Heath",2026-12-19,53.50670,-2.18405
 Manchester Gorton Extra - Petrol Filling Station,M18 8LD,178.9,Tesco,"Hyde Road, Gorton, Manchester",2026-12-16,53.46196,-2.17410
 Manchester Rusholme Esso Express,M13 0HL,178.9,Esso,"257 Upper Brook Street, Manchester",2026-12-18,53.46130,-2.22222
 Sainsburys Heaton Park,M9 0QS,178.9,Sainsburys,"Heaton Park Road, Manchester",2026-12-17,53.53719,-2.23946
@@ -48,7 +49,7 @@ Kp Hill Service Station,M9 8WQ,179.9,Esso,"Esso, 355,  Victoria Avenue, Manchest
 MFG Crumpsall,M8 4LY,179.9,Esso,"Middleton Road, Manchester",2026-12-15,53.52779,-2.24739
 MFG Didsbury,M20 6RN,179.9,Esso,"761-765 Wilmslow Road, Didsbury",2026-12-17,53.41484,-2.23198
 MFG Fallowfield,M14 6AH,179.9,Esso,"377-385 Wilmslow Road, Manchester",2026-12-14,53.43870,-2.22122
-MFG Newton Heath,M40 3AR,179.9,Texaco,"St Marys Road, Newton Heath",2026-12-15,53.50670,-2.18405
+MFG Levenshulme,M19 2RE,179.9,Esso,"Stockport Road, Manchester",2026-12-19,53.43703,-2.18490
 MFG Oldfield Road,M5 4NE,179.9,Valero,"Oldfield Road, Salford",2026-12-11,53.47778,-2.26894
 MFG Oldham,M40 5AF,179.9,Esso,"571 Oldham Road, Manchester",2026-12-15,53.49751,-2.20533
 MFG Rusholme,M14 5TQ,179.9,Shell,"10 Wilmslow Road, Manchester",2026-12-14,53.45652,-2.22621
@@ -67,7 +68,6 @@ Asda Shirley Express Petrol,M8 0PL,181.9,Esso,"490 Cheetham Hill Road, Mancheste
 Ash Garage,SK4 1NL,181.9,ASH GARAGE,"Ash Garage, 155,  Manchester Road, Stockport",2026-12-17,53.42236,-2.16766
 Gorton Service Station,M18 7AA,181.9,Texaco,"Texaco, 512,  Hyde Road, Manchester",2026-12-18,53.46249,-2.17872
 Lancashire Hill Service Station,SK5 7NZ,181.9,Texaco,"Lancashire Hill Service Station, Sandy Lane",2026-12-16,53.42080,-2.15950
-MFG Levenshulme,M19 2RE,181.9,Esso,"Stockport Road, Manchester",2026-12-14,53.43703,-2.18490
 Reddish Service Station,SK5 7AE,181.9,Valero,"Reddish Service Station, Broadstone Road, Stockport, Sk5 7Ae, Stockport",2026-12-16,53.43575,-2.16454
 Shell Gorton Service Station,M18 8WP,181.9,Shell,"Shell Uk Ltd, 197,  Chapman Street, Manchester",2026-12-18,53.46529,-2.17045
 yew trees,SK5 7EW,181.9,Shell,"Yew Tree Service Station, Reddish Road, Stockport, Sk5 7Ew, Stockport",2026-12-16,53.43395,-2.15637
