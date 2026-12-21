@@ -9,7 +9,7 @@ The prices come from the UK Government Fuel Finder feed (The Motor Fuel Price (O
 ## Latest prices
 
 <!-- PRICES:START -->
-_Last checked: 2026-12-20. 30 stations._
+_Last checked: 2026-12-21. 30 stations._
 
 **Cheapest inside the M60:** 174.7p at Asda Trafford Park, M41 7ZA (the other stations inside the M60 aren't listed here).
 
