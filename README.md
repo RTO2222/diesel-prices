@@ -8,6 +8,8 @@ The prices come from the UK Government Fuel Finder feed (The Motor Fuel Price (O
 
 ## Latest prices
 
+![Map of the diesel prices, each station numbered from cheapest](maps/diesel-map.jpg)
+
 <!-- PRICES:START -->
 _Last checked: 2026-12-23. 30 stations._
 
@@ -53,5 +55,6 @@ _Last checked: 2026-12-23. 30 stations._
 - The daily update runs in n8n on the home server at 07:03 UK time: it does the same as `scripts/fetch_prices.py` and commits the CSV files and the table in one commit, skipping the commit if nothing changed. A copy of the workflow is in [`n8n/daily-diesel-prices.json`](n8n/daily-diesel-prices.json).
 - `.github/workflows/weekly-prices.yml` no longer runs on a schedule. It's kept as a backup: run it by hand from the Actions tab ("Run workflow") if n8n is down.
 - Stations inside the M60 are searched separately and kept out of the main list. They're saved in [`prices/inside-m60.csv`](prices/inside-m60.csv), so the website can show the cheapest one in its own box. The ring is [`m60.geojson`](m60.geojson), traced from OpenStreetMap by `scripts/build_m60.py` (Actions tab: "Build M60 area").
+- `scripts/draw_map.py` redraws [`maps/diesel-map.jpg`](maps/diesel-map.jpg) whenever new prices arrive (Actions tab: "Draw diesel map"). Its background is made once from OpenStreetMap and kept as `maps/basemap.png`. Map data © OpenStreetMap contributors.
 - Stations that need a membership (such as Costco) are left out.
 - The search area is the polygon in [`area.geojson`](area.geojson). Its motorway edges were traced along the M56 and M60 by `scripts/build_area.py`, which you run from the Actions tab ("Build search area") if the corners ever change.
