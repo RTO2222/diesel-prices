@@ -11,7 +11,7 @@ The prices come from the UK Government Fuel Finder feed (The Motor Fuel Price (O
 ![Map of the diesel prices, each station numbered from cheapest](maps/diesel-map.jpg)
 
 <!-- PRICES:START -->
-_Last checked: 2026-12-25. 30 stations._
+_Last checked: 2026-12-26. 30 stations._
 
 **Cheapest inside the M60:** 173.7p at Asda Trafford Park, M41 7ZA (the other stations inside the M60 aren't listed here).
 
