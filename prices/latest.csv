@@ -1,5 +1,5 @@
 Station,Postcode,Diesel (p/litre),Brand,Address,Price reported,Lat,Lng
-Asda Stockport Express Petrol,SK2 7NR,175.9,Asda,"297-309 Buxton Road, Stockport",2026-12-23,53.38923,-2.13822
+Asda Stockport Express Petrol,SK2 7NR,174.9,Asda,"297-309 Buxton Road, Stockport",2026-12-27,53.38923,-2.13822
 MFG Morrisons Cheadle Heath,SK3 0RL,176.7,Morrisons,"Edgeley Road, Edgeley",2026-12-22,53.39997,-2.18727
 Sainsburys Hazel Grove,SK7 4AW,177.9,Sainsburys,"London Road, Hazel Grove, Stockport",2026-12-24,53.38472,-2.12475
 Hazel Grove Esso Express,SK7 6DT,178.9,Esso,"99 Macclesfield Road, Stockport",2026-12-23,53.36684,-2.11305
@@ -25,7 +25,7 @@ Shell Dean Row,SK9 2LN,184.9,Shell,"Adlington Road, Wilmslow",2026-12-22,53.3305
 The Tower Garage Ltd,SK9 7QB,184.9,The Tower Garage Ltd,"Highams, Tower Buildings, Wilmslow Road, Alderley Edge, Sk9 7Qb, Alderley Edge",2026-12-07,53.30495,-2.23743
 Shell Little Waitrose Tytherington,SK10 2JJ,185.9,Shell,"Manchester Road, Macclesfield",2026-12-24,53.27535,-2.12829
 Wilmslow SF Connect,SK9 1HT,185.9,BP,"Alderley Road, Wilmslow",2026-12-15,53.32564,-2.23052
-Asda Wilmslow Express Petrol,SK9 5EH,187.9,Asda,"Hawthorne Street, Wilmslow",2026-12-23,53.32645,-2.23820
+Asda Macclesfield Express Petrol,SK11 9JR,187.9,Esso,"Churchill Way, Macclesfield",2026-12-27,53.26000,-2.12800
+Asda Wilmslow Express Petrol,SK9 5EH,188.9,Asda,"Hawthorne Street, Wilmslow",2026-12-27,53.32645,-2.23820
 Shell Broken Cross,SK11 8TU,188.9,Shell,"147 147 Broken Cross, Macclesfield",2026-12-24,53.25953,-2.16019
-Asda Macclesfield Express Petrol,SK11 9JR,189.9,Esso,"Churchill Way, Macclesfield",2026-12-24,53.26000,-2.12800
 Pexall service station Ltd,SK11 9PG,190.9,Gulf,"Pexall Service Station, Chelford Road,  Henbury, Macclesfield",2026-12-21,53.25945,-2.18528
