@@ -11,15 +11,15 @@ The prices come from the UK Government Fuel Finder feed (The Motor Fuel Price (O
 ![Map of the diesel prices, each station numbered from cheapest](maps/diesel-map.jpg)
 
 <!-- PRICES:START -->
-_Last checked: 2026-12-28. 30 stations._
+_Last checked: 2026-12-29. 30 stations._
 
 **Cheapest inside the M60:** 173.7p at Asda Trafford Park, M41 7ZA (the other stations inside the M60 aren't listed here).
 
 | Station | Postcode | Diesel (p/litre) | Brand | Address | Price reported |
 |---|---|---|---|---|---|
 | Asda Stockport Express Petrol | SK2 7NR | 174.9p | Asda | 297-309 Buxton Road, Stockport | 2026-12-27 |
+| Sainsburys Hazel Grove | SK7 4AW | 175.9p | Sainsburys | London Road, Hazel Grove, Stockport | 2026-12-28 |
 | MFG Morrisons Cheadle Heath | SK3 0RL | 176.7p | Morrisons | Edgeley Road, Edgeley | 2026-12-22 |
-| Sainsburys Hazel Grove | SK7 4AW | 177.9p | Sainsburys | London Road, Hazel Grove, Stockport | 2026-12-24 |
 | Hazel Grove Esso Express | SK7 6DT | 178.9p | Esso | 99 Macclesfield Road, Stockport | 2026-12-23 |
 | MFG Bramhall | SK7 2BE | 178.9p | Shell | Ack Lane, Bramhall, Stockport | 2026-12-24 |
 | MFG Civic Centre | M22 5RG | 178.9p | BP | Rowlands Way, Manchester | 2026-12-23 |
