@@ -11,9 +11,9 @@ The prices come from the UK Government Fuel Finder feed (The Motor Fuel Price (O
 ![Map of the diesel prices, each station numbered from cheapest](maps/diesel-map.jpg)
 
 <!-- PRICES:START -->
-_Last checked: 2026-12-29. 30 stations._
+_Last checked: 2026-12-30. 30 stations._
 
-**Cheapest inside the M60:** 173.7p at Asda Trafford Park, M41 7ZA (the other stations inside the M60 aren't listed here).
+**Cheapest inside the M60:** 172.9p at MFG Morrisons Eccles, M30 0FH (the other stations inside the M60 aren't listed here).
 
 | Station | Postcode | Diesel (p/litre) | Brand | Address | Price reported |
 |---|---|---|---|---|---|
@@ -41,11 +41,11 @@ _Last checked: 2026-12-29. 30 stations._
 | Macclesfield Hibel Rd Superstore - Petrol Filling Station | SK10 2AB | 184.9p | Tesco | Hibel Rd, Macclesfield | 2026-12-23 |
 | Shell Dean Row | SK9 2LN | 184.9p | Shell | Adlington Road, Wilmslow | 2026-12-22 |
 | The Tower Garage Ltd | SK9 7QB | 184.9p | The Tower Garage Ltd | Highams, Tower Buildings, Wilmslow Road, Alderley Edge, Sk9 7Qb, Alderley Edge | 2026-12-07 |
+| Asda Macclesfield Express Petrol | SK11 9JR | 185.9p | Esso | Churchill Way, Macclesfield | 2026-12-29 |
 | Shell Little Waitrose Tytherington | SK10 2JJ | 185.9p | Shell | Manchester Road, Macclesfield | 2026-12-24 |
 | Wilmslow SF Connect | SK9 1HT | 185.9p | BP | Alderley Road, Wilmslow | 2026-12-15 |
-| Asda Macclesfield Express Petrol | SK11 9JR | 187.9p | Esso | Churchill Way, Macclesfield | 2026-12-27 |
-| Asda Wilmslow Express Petrol | SK9 5EH | 188.9p | Asda | Hawthorne Street, Wilmslow | 2026-12-27 |
-| Shell Broken Cross | SK11 8TU | 188.9p | Shell | 147 147 Broken Cross, Macclesfield | 2026-12-24 |
+| Shell Broken Cross | SK11 8TU | 186.9p | Shell | 147 147 Broken Cross, Macclesfield | 2026-12-29 |
+| Asda Wilmslow Express Petrol | SK9 5EH | 187.9p | Asda | Hawthorne Street, Wilmslow | 2026-12-29 |
 | Pexall service station Ltd | SK11 9PG | 190.9p | Gulf | Pexall Service Station, Chelford Road,  Henbury, Macclesfield | 2026-12-21 |
 <!-- PRICES:END -->
 
